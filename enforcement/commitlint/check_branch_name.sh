@@ -3,6 +3,9 @@
 # Usage: check_branch_name.sh [name]
 # An empty name is not a pull request. That name passes.
 # A dependabot/* name passes. Dependabot chooses that name.
+# ai, claude, codex, copilot and cursor are Conventional Branch 1.1.0 agent
+# prefixes. agy and gemini are documented custom agent types (GIT-013). These
+# seven are the agent prefixes that tools/sd_path_guard.py guards (SDR-030).
 
 set -eu
 
@@ -22,7 +25,7 @@ case ${name} in
     ;;
 esac
 
-pattern='^(feat|fix|chore|docs|release|hotfix|ai|claude|codex|copilot|cursor|standards)/[a-z0-9]+([.-][a-z0-9]+)*$'
+pattern='^(feat|fix|chore|docs|release|hotfix|ai|claude|codex|copilot|cursor|agy|gemini|standards)/[a-z0-9]+([.-][a-z0-9]+)*$'
 
 if printf '%s\n' "${name}" | grep -Eq -- "${pattern}"; then
   exit 0

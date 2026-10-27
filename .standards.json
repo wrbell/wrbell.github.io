@@ -1,9 +1,10 @@
 {
-  "standards_sha": "2f2c95edef473ed0b5ec96d07d50b37721995c17",
-  "pin": "2f2c95edef473ed0b5ec96d07d50b37721995c17",
-  "date": "2026-10-05",
+  "standards_sha": "6feef9286d63af824517963b853c02b3dfe9029f",
+  "pin": "6feef9286d63af824517963b853c02b3dfe9029f",
+  "date": "2026-10-27",
   "tier": "code",
   "org_owned": true,
+  "ci": true,
   "domains": [
     "shell",
     "markdown",
@@ -26,7 +27,7 @@
     },
     {
       "path": "enforcement/commitlint/check_branch_name.sh",
-      "sha256": "cc7ceb5981f8d863f5ea43df956e9ddcb3c342b78eb720bd7b58543e897ba91d",
+      "sha256": "1a636159748a3c890277a11d5bb30d6d8a35df49c91b332247851e3356232ab2",
       "source": "enforcement/commitlint/check_branch_name.sh"
     },
     {
@@ -46,12 +47,12 @@
     },
     {
       "path": "enforcement/cspell/cspell.json",
-      "sha256": "d414b809e8694b59f50eac858b7382e42a421320c8438b8334f487557d6f6d0b",
+      "sha256": "e0608814bba3694aa57970d4848124ce23c8d9689ff2e4f02770ef61c96d948b",
       "source": "enforcement/cspell/cspell.json"
     },
     {
       "path": "enforcement/cspell/words/engineering.txt",
-      "sha256": "379fc43e6b83bf36f504c68105a3f3279c210bfa4063160e8a3548c50fcddbf1",
+      "sha256": "f09b6a76e6e9da25de0c811dd3aa806a21aa9973a60d4ffee73aad47f13aeeda",
       "source": "enforcement/cspell/words/engineering.txt"
     },
     {
@@ -96,7 +97,7 @@
     },
     {
       "path": "enforcement/markdownlint/.markdownlint-cli2.yaml",
-      "sha256": "04b737804275b040163c2fc062143967be8665ee14dc73faa813fb976dcb6af1",
+      "sha256": "a4bbcf1c9eaeb0a22c41145b454590daff707309b64900c828bdec050b705953",
       "source": "enforcement/markdownlint/.markdownlint-cli2.yaml"
     },
     {
@@ -121,7 +122,7 @@
     },
     {
       "path": "enforcement/typescript/README.md",
-      "sha256": "d67065d18dc78de24bd94a73d02b5aa554d7bc0ba806f39339129210176fae11",
+      "sha256": "bd391c7e39ab5aecc97c5aeb6d47cf7e9a5c127e08c0b5c1189498fab6355496",
       "source": "enforcement/typescript/README.md"
     },
     {
@@ -156,7 +157,7 @@
     },
     {
       "path": "tools/agents_md_lint.py",
-      "sha256": "d0180a34a475a2cdb7e1ab3facb28c39233af1dbc879dff9872d72fe71cd2faa",
+      "sha256": "3b7e342daca986fa0d31124953fea263bf6fe387f195623a2f811d6fa527b789",
       "source": "tools/agents_md_lint.py"
     },
     {

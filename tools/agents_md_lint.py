@@ -8,6 +8,8 @@ The check fails when any of these is true:
 - ``CLAUDE.md`` exists and no line is exactly ``@AGENTS.md``
 - ``.cursor/rules`` contains a plain ``.md`` file
 - a ``.mdc`` file is not glob-scoped (``globs`` set and ``alwaysApply: false``)
+- a ``.mdc`` file has more than 500 lines (AGT-004, read like the 200-line
+  limit for ``AGENTS.md``)
 - the Clarity section is missing or its text was changed
 
 With no arguments, the script checks the repository that contains it.
@@ -34,6 +36,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAX_AGENTS_LINES = 200
+MDC_LINE_LIMIT = 500
 SKIP_DIR_NAMES = frozenset({".agents", "third_party"})
 CLARITY_SECTION = """\
 ## Clarity
@@ -143,6 +146,10 @@ def _mdc_problems(path: Path, rel: str) -> list[Problem]:
         problems.append(Problem(rel, 1, "mdc rule must set alwaysApply: false"))
     if not _globs_set(frontmatter):
         problems.append(Problem(rel, 1, "mdc rule must set globs"))
+    count = len(loaded.splitlines())
+    if count > MDC_LINE_LIMIT:
+        message = f"mdc rule has {count} lines (>{MDC_LINE_LIMIT})"
+        problems.append(Problem(rel, 1, message))
     return problems
 
 

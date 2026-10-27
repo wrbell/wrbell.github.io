@@ -7,6 +7,8 @@ ignores:
   - ".agents/**"
   - ".claude/skills/**"
   - "third_party/**"
+  # Upstream Mills 8A text, pinned under vendor/mills8a/.
+  - "vendor/mills8a/**"
   - "enforcement/vale/styles/Google/**"
   - "enforcement/vale/styles/Microsoft/**"
   - "enforcement/vale/styles/write-good/**"

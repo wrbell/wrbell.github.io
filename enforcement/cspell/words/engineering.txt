@@ -57,3 +57,8 @@ slidedoc
 slidedocs
 TNGA
 Uncaptioned
+pstack
+poteto
+unslop
+deslop
+willem-mode
