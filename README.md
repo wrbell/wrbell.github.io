@@ -2,8 +2,10 @@
 
 Portfolio site for Willem Bell — [wrbell.github.io](https://wrbell.github.io/)
 
-Status (2026-10-04): live from `main`; CI passes there (run 37139478652:
-1202 passed, 418 skipped by design, 0 failed). Stale specs: none.
+Status (2026-12-08): live from `main`; the last deploy was 2026-10-05. The
+Playwright job runs on `ubuntu-24.04`, because Playwright 1.58.2 cannot
+install its browsers on Ubuntu 26.04 (`ubuntu-latest`). Stale specs: none.
+The Dec 2026 content refresh is on the `feat/site-refresh-2026-12` branch.
 
 Course: none.
 
@@ -21,7 +23,8 @@ Agent file: [AGENTS.md](AGENTS.md) holds the rules for AI coding agents.
   `prefers-color-scheme` first-visit fallback
 - Single-view layout (no view toggle) — sections: Hero, §01 About, §02 Selected
   work, §03 Ledger, §04 Stack, Contact footer
-- Asymmetric 6-column work grid (1 flagship + 2 halves + 4 small cards)
+- Asymmetric 6-column work grid (card widths come from the `span-*` classes in
+  `index.html`)
 - Ledger-style experience rows (`<time datetime>` ISO ranges)
 - Mobile (<900px): horizontal anchor-chip strip below the hero replaces the
   desktop nav links — no hamburger
@@ -39,7 +42,7 @@ Agent file: [AGENTS.md](AGENTS.md) holds the rules for AI coding agents.
   `prefers-reduced-motion`, semantic `<time>` + `role="img"` on placeholders
 - Scroll-triggered fade-in (IntersectionObserver, tightened to 200ms)
 - JSON-LD `Person` schema
-- Auto-deploy via GitHub Pages on push to `main`
+- Deploy via GitHub Pages after the CI workflow passes on `main`
 
 ## Roadmap
 
@@ -52,7 +55,7 @@ See [ROADMAP.md](ROADMAP.md) for the full categorized backlog. Highlights:
 - [ ] Real screenshots / hardware photos for each project card and detail page
 - [x] `assets/og-image.png` (1200×630) — regenerate with
   `node scripts/og-image.mjs`
-- [ ] Four case competition PDFs into `assets/cases/`
+- [ ] Case competition PDFs into `assets/cases/`
 - [ ] Real notebook entries (page is unlinked until then)
 
 ### Features
