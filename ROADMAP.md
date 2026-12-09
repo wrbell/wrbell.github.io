@@ -10,6 +10,7 @@
 - [ ] Dec 2026 refresh (`feat/site-refresh-2026-12`): Senior Design page,
   UMinn and UM-Dearborn case pages, rewrite of the CSU, Kozy Shack and 3M
   pages from the decks, CFD Project 2. Content waits on `facts.yaml`.
+  Open items: `docs/agents/refresh-2026-12-open-items.md`.
 - [ ] Real diagrams for project-page placeholders (fast-fem, stark-translate,
   cobot axis, ME 440)
 - [ ] First notebook entries (`notebook.html` is unlinked until then)
