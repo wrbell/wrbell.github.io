@@ -13,6 +13,7 @@
   "ignorePaths": [
     ".agents/**",
     "third_party/**",
+    "vendor/mills8a/**",
     "enforcement/vale/styles/Google/**",
     "enforcement/vale/styles/Microsoft/**",
     "enforcement/vale/styles/write-good/**"

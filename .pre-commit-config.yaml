@@ -1,6 +1,6 @@
 ---
 # Assembled by standards/tools/adopt_standards.py from
-# enforcement/pre-commit/fragments/ at wrbell/standards@0fe6a29de0f22af075ba51fafff9e03d1238d54d.
+# enforcement/pre-commit/fragments/ at wrbell/standards@6feef9286d63af824517963b853c02b3dfe9029f.
 # Repo-specific hooks may follow; a re-run only appends missing hooks.
 default_install_hook_types: [pre-commit, commit-msg]
 repos:
@@ -63,7 +63,7 @@ repos:
           - '2'
           - -ci
           - -bn
-        exclude: '^(\.agents/|third_party/)'
+        exclude: '^(\.agents/|third_party/|vendor/mills8a/)'
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.23.3
     hooks:
