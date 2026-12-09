@@ -48,8 +48,14 @@ export const PAGES: PageInfo[] = [
     hero: '.page-hero h1',
   },
   {
-    path: '/cases/quantum-frontiers.html',
-    label: 'quantum-frontiers',
+    path: '/cases/umn-simple-modern.html',
+    label: 'umn-simple-modern',
+    hasThemeToggle: true,
+    hero: '.page-hero h1',
+  },
+  {
+    path: '/cases/um-dearborn-cobalt.html',
+    label: 'um-dearborn-cobalt',
     hasThemeToggle: true,
     hero: '.page-hero h1',
   },

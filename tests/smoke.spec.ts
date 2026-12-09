@@ -310,10 +310,10 @@ test.describe('Resume', () => {
 });
 
 test.describe('Cases', () => {
-  test('renders four case-competition articles', async ({ page }) => {
+  test('renders five case-competition articles', async ({ page }) => {
     await page.goto('/cases.html');
     await page.locator('.hero h1').waitFor({ state: 'visible' });
-    await expect(page.locator('.grid article.case')).toHaveCount(4);
+    await expect(page.locator('.grid article.case')).toHaveCount(5);
   });
 
   test('case cards link to detail pages', async ({ page }) => {
@@ -322,7 +322,8 @@ test.describe('Cases', () => {
       'cases/colorado-state-rams.html',
       'cases/kozy-shack.html',
       'cases/3m-fulfillment.html',
-      'cases/quantum-frontiers.html',
+      'cases/umn-simple-modern.html',
+      'cases/um-dearborn-cobalt.html',
     ]);
     const actual = new Set<string>();
     for (const href of await page

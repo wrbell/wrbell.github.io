@@ -31,7 +31,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wrbell.github.io/cases/quantum-frontiers.html</loc>
+    <loc>https://wrbell.github.io/cases/umn-simple-modern.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wrbell.github.io/cases/um-dearborn-cobalt.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
