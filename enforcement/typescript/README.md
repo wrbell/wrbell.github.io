@@ -32,7 +32,7 @@ dotnet format --verify-no-changes
 ```
 
 The workflow is
-[`.github/workflows/typescript-dotnet.yml`](../../.github/workflows/typescript-dotnet.yml).
+[`.github/workflows/typescript-dotnet.yml`](https://github.com/wrbell/standards/blob/main/.github/workflows/typescript-dotnet.yml).
 The CI jobs are `ts-lint` and `dotnet-format`.
 The pre-commit fragment is
-[`enforcement/pre-commit/fragments/typescript-dotnet.yaml`](../pre-commit/fragments/typescript-dotnet.yaml).
+[`enforcement/pre-commit/fragments/typescript-dotnet.yaml`](https://github.com/wrbell/standards/blob/main/enforcement/pre-commit/fragments/typescript-dotnet.yaml).
