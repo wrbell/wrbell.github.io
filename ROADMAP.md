@@ -7,14 +7,16 @@
 - [ ] Starlink (Bastrop, May–Aug 2026) bullets — ledger, timeline, and
   `resume.html` have title + dates only
 - [ ] Regenerate `assets/willem-bell-resume.pdf` with the Starlink role
-- [ ] Senior Design (ME 4671) card update once past proposal stage
+- [ ] Dec 2026 refresh (`feat/site-refresh-2026-12`): Senior Design page,
+  UMinn and UM-Dearborn case pages, rewrite of the CSU, Kozy Shack and 3M
+  pages from the decks, CFD Project 2. Content waits on `facts.yaml`.
 - [ ] Real diagrams for project-page placeholders (fast-fem, stark-translate,
   cobot axis, ME 440)
 - [ ] First notebook entries (`notebook.html` is unlinked until then)
 
 ---
 
-## Future (post-April)
+## Future
 
 ### Content
 
@@ -33,7 +35,6 @@
 - [ ] RSS feed (if blog added)
 - [ ] PWA manifest
 - [ ] Custom domain (willembell.com)
-- [ ] `<time datetime>` elements for timeline dates
 - [ ] Skills section compact strip near top of page
 
 ### Design
@@ -97,6 +98,7 @@
 
 ## Completed
 
+- [x] `<time datetime>` elements for timeline dates
 - [x] About section in own voice; plain-language copy pass (Sep 2026)
 - [x] Fall 2026 content live (Senior Design, CFD, current courses) —
   `?edition=fall` gate retired in the v2026.5 redesign
