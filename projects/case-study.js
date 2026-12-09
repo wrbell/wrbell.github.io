@@ -26,10 +26,10 @@
     {
       slug: 'stark-translate',
       title: 'stark-translate',
-      kicker: 'F\u201925 · Personal',
+      kicker: 'Personal · 2026',
       blurb: 'Live bilingual EN/ES speech-to-text. On-device Whisper + MarianMT.',
       tagline: 'Live bilingual EN/ES speech-to-text — on-device Whisper + MarianMT, no cloud.',
-      datePublished: '2025-09-01',
+      datePublished: '2026-02-08',
       keywords: ['speech-to-text', 'whisper', 'marianmt', 'translation', 'python']
     },
     {
@@ -57,7 +57,7 @@
       blurb: 'LS-DYNA phone-drop FEA. Fracture at ~8.3 ft.',
       tagline: 'Chemically-strengthened glass panel drop study — LS-DYNA explicit dynamics with MAT_280 element deletion.',
       datePublished: '2026-03-01',
-      keywords: ['vibrations', 'matlab', 'mdof', 'forced-response']
+      keywords: ['ls-dyna', 'explicit-dynamics', 'fea', 'drop-test', 'modal-analysis']
     },
     {
       slug: 'me379-fluids-lab',
