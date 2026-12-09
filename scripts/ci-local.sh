@@ -10,7 +10,8 @@
 #   scripts/ci-local.sh --no-lighthouse  # everything except lighthouse (~2 min slower)
 #
 # Tools live in .ci-tools/ (gitignored). First run prints a `--bootstrap` hint
-# if anything's missing.
+# if anything's missing. Works with the macOS system bash (3.2): no
+# associative arrays. On macOS, install lychee with `brew install lychee`.
 
 set -uo pipefail
 
@@ -19,6 +20,10 @@ cd "${REPO_ROOT}" || exit 1
 
 TOOLS="${REPO_ROOT}/.ci-tools"
 LYCHEE="${TOOLS}/lychee"
+# The bootstrap downloads a Linux lychee. On macOS use the one on PATH.
+if ! "${LYCHEE}" --version >/dev/null 2>&1 && command -v lychee >/dev/null; then
+  LYCHEE="$(command -v lychee)"
+fi
 VNU="${TOOLS}/vnu.jar"
 LOG_DIR="${REPO_ROOT}/.ci-tools/logs"
 mkdir -p "${LOG_DIR}"
@@ -43,7 +48,9 @@ fi
 # --- Bootstrap --------------------------------------------------------------
 bootstrap() {
   mkdir -p "${TOOLS}"
-  if [ ! -x "${LYCHEE}" ]; then
+  if [ "$(uname -s)" != "Linux" ] && ! command -v lychee >/dev/null; then
+    echo "Install lychee with your package manager (macOS: brew install lychee)."
+  elif [ ! -x "${LYCHEE}" ]; then
     echo "Installing lychee..."
     LYCHEE_VERSION="0.24.1"
     curl -fsSL "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz" \
@@ -101,6 +108,9 @@ t_lighthouse() {
   local pw_chrome="" pw_matches
   pw_matches=("${HOME}"/.cache/ms-playwright/chromium-*/chrome-linux64/chrome)
   [ -e "${pw_matches[0]}" ] && pw_chrome="${pw_matches[0]}"
+  # macOS: Playwright's Chrome for Testing build.
+  pw_matches=("${HOME}"/Library/Caches/ms-playwright/chromium-*/chrome-mac*/"Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing")
+  [ -z "${pw_chrome}" ] && [ -e "${pw_matches[0]}" ] && pw_chrome="${pw_matches[0]}"
   if [ -n "${pw_chrome}" ] && [ -x "${pw_chrome}" ]; then
     export CHROME_PATH="${pw_chrome}"
   fi
@@ -119,9 +129,13 @@ t_links() {
 # The dispatcher calls this function by name (t_<check>).
 # shellcheck disable=SC2329
 t_playwright() {
-  # Skip visual baselines locally — they're Linux PNGs, baseline-matching
-  # only behaves on Linux. CI re-runs them.
-  npx playwright test --reporter=line
+  # The visual baselines are Linux PNGs. Off Linux, skip the visual spec;
+  # CI runs it.
+  if [ "$(uname -s)" = "Linux" ]; then
+    npx playwright test --reporter=line
+  else
+    npx playwright test --reporter=line --grep-invert visual
+  fi
 }
 
 # The dispatcher calls this function by name (t_<check>).
@@ -136,8 +150,8 @@ t_size() {
   # Mirror .github/workflows/ci.yml Size Budget step: index.html source
   # < 150 KB, dist/index.html < 90 KB.
   npm run build >/dev/null
-  src=$(stat -c%s index.html)
-  min=$(stat -c%s dist/index.html)
+  src=$(wc -c <index.html | tr -d ' ')
+  min=$(wc -c <dist/index.html | tr -d ' ')
   echo "source=${src}B min=${min}B"
   [ "${src}" -lt 153600 ] || {
     echo "source > 150 KB"
@@ -150,14 +164,17 @@ t_size() {
 }
 
 # --- Dispatcher -------------------------------------------------------------
-declare -A CHECKS=(
-  [html]="HTML Validation"
-  [lighthouse]="Lighthouse CI"
-  [links]="Link Check"
-  [playwright]="Playwright"
-  [audit]="Security Audit"
-  [size]="Size Budget"
-)
+label() {
+  case $1 in
+    html) echo "HTML Validation" ;;
+    lighthouse) echo "Lighthouse CI" ;;
+    links) echo "Link Check" ;;
+    playwright) echo "Playwright" ;;
+    audit) echo "Security Audit" ;;
+    size) echo "Size Budget" ;;
+    *) return 1 ;;
+  esac
+}
 
 ALL_KEYS=(html links audit size playwright lighthouse) # cheap → expensive
 
@@ -182,9 +199,9 @@ done
 
 # Validate selection
 for s in "${selected[@]}"; do
-  [ "${CHECKS[${s}]+x}" ] || {
+  label "${s}" >/dev/null || {
     echo "unknown check: ${s}"
-    echo "available: ${!CHECKS[*]}"
+    echo "available: ${ALL_KEYS[*]}"
     exit 2
   }
 done
@@ -193,15 +210,18 @@ done
 echo -e "${C_BOLD}Running ${#selected[@]} check(s) in parallel: ${selected[*]}${C_RESET}"
 echo
 
-declare -A PIDS LOGS START
-for k in "${selected[@]}"; do
+PIDS=()
+LOGS=()
+START=()
+for i in "${!selected[@]}"; do
+  k=${selected[${i}]}
   log="${LOG_DIR}/${k}.log"
   : >"${log}"
   (eval "t_${k}" >"${log}" 2>&1) &
-  PIDS[${k}]=$!
-  LOGS[${k}]=${log}
-  START[${k}]=$(date +%s)
-  echo -e "  ${C_DIM}→${C_RESET} ${CHECKS[${k}]} (pid ${PIDS[${k}]})"
+  PIDS[i]=$!
+  LOGS[i]=${log}
+  START[i]=$(date +%s)
+  echo -e "  ${C_DIM}→${C_RESET} $(label "${k}") (pid ${PIDS[${i}]})"
 done
 
 echo
@@ -209,16 +229,18 @@ echo -e "${C_BOLD}Waiting for results...${C_RESET}"
 echo
 
 failures=0
-for k in "${selected[@]}"; do
-  pid=${PIDS[${k}]}
-  if wait "${pid}"; then
-    elapsed=$(($(date +%s) - ${START[${k}]}))
-    printf "  ${C_GREEN}✓${C_RESET} %-18s ${C_DIM}%ds${C_RESET}\n" "${CHECKS[${k}]}" "${elapsed}"
+FAILED=()
+for i in "${!selected[@]}"; do
+  k=${selected[${i}]}
+  if wait "${PIDS[${i}]}"; then
+    elapsed=$(($(date +%s) - START[i]))
+    printf "  ${C_GREEN}✓${C_RESET} %-18s ${C_DIM}%ds${C_RESET}\n" "$(label "${k}")" "${elapsed}"
   else
-    elapsed=$(($(date +%s) - ${START[${k}]}))
-    printf "  ${C_RED}✗${C_RESET} %-18s ${C_DIM}%ds${C_RESET} ${C_YELLOW}(see ${LOGS[${k}]})${C_RESET}\n" \
-      "${CHECKS[${k}]}" "${elapsed}"
+    elapsed=$(($(date +%s) - START[i]))
+    printf "  ${C_RED}✗${C_RESET} %-18s ${C_DIM}%ds${C_RESET} ${C_YELLOW}(see ${LOGS[${i}]})${C_RESET}\n" \
+      "$(label "${k}")" "${elapsed}"
     failures=$((failures + 1))
+    FAILED+=("${i}")
   fi
 done
 
@@ -229,19 +251,10 @@ if [ "${failures}" -eq 0 ]; then
 else
   echo -e "${C_RED}${C_BOLD}${failures} of ${#selected[@]} checks failed.${C_RESET}"
   echo -e "Last 20 lines of each failed log:"
-  for k in "${selected[@]}"; do
-    pid=${PIDS[${k}]}
-    # Re-check exit by inspecting our earlier wait — but bash already consumed
-    # the pid. Use file size + log inspection: reprint logs that contain the
-    # error markers we usually emit.
-    if ! kill -0 "${pid}" 2>/dev/null && [ -s "${LOGS[${k}]}" ]; then
-      # Heuristic: log mentions "error" or "fail" or "✘" — print it.
-      if grep -qiE 'error|fail|✘|✗' "${LOGS[${k}]}"; then
-        echo
-        echo -e "${C_BOLD}--- ${CHECKS[${k}]} ---${C_RESET}"
-        tail -20 "${LOGS[${k}]}"
-      fi
-    fi
+  for i in "${FAILED[@]}"; do
+    echo
+    echo -e "${C_BOLD}--- $(label "${selected[${i}]}") ---${C_RESET}"
+    tail -20 "${LOGS[${i}]}"
   done
   exit 1
 fi
