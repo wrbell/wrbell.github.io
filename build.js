@@ -28,13 +28,15 @@ async function build() {
     "cases/3m-fulfillment.html",
     "cases/colorado-state-rams.html",
     "cases/kozy-shack.html",
-    "cases/quantum-frontiers.html",
+    "cases/umn-simple-modern.html",
+    "cases/um-dearborn-cobalt.html",
     "projects/stark-translate.html",
     "projects/fast-fem.html",
     "projects/w26-cobot-axis.html",
     "projects/me440-vibrations.html",
     "projects/me379-fluids-lab.html",
     "projects/me4301-cfd.html",
+    "projects/me4671-senior-design.html",
   ];
   for (const file of htmlFiles) {
     const src = fs.readFileSync(path.join(__dirname, file), "utf8");

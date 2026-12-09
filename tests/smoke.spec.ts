@@ -115,11 +115,11 @@ test.describe('Index — structure and CTAs', () => {
     await expect(resume).toHaveAttribute('target', '_blank');
   });
 
-  test('six work cards link to project subpages', async ({ page }) => {
+  test('seven work cards link to project subpages', async ({ page }) => {
     // .card-cta also covers the "Code ↗" GitHub links (.muted variant) — filter
     // those out so we count only the case-study CTAs.
     const ctas = page.locator('.work-grid .card-cta:not(.muted)');
-    await expect(ctas).toHaveCount(6);
+    await expect(ctas).toHaveCount(7);
     const expected = new Set(
       PROJECT_PAGES.map((p) => p.path.replace(/^\//, '')),
     );
@@ -310,10 +310,10 @@ test.describe('Resume', () => {
 });
 
 test.describe('Cases', () => {
-  test('renders four case-competition articles', async ({ page }) => {
+  test('renders five case-competition articles', async ({ page }) => {
     await page.goto('/cases.html');
     await page.locator('.hero h1').waitFor({ state: 'visible' });
-    await expect(page.locator('.grid article.case')).toHaveCount(4);
+    await expect(page.locator('.grid article.case')).toHaveCount(5);
   });
 
   test('case cards link to detail pages', async ({ page }) => {
@@ -322,7 +322,8 @@ test.describe('Cases', () => {
       'cases/colorado-state-rams.html',
       'cases/kozy-shack.html',
       'cases/3m-fulfillment.html',
-      'cases/quantum-frontiers.html',
+      'cases/umn-simple-modern.html',
+      'cases/um-dearborn-cobalt.html',
     ]);
     const actual = new Set<string>();
     for (const href of await page

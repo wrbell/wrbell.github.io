@@ -48,8 +48,14 @@ export const PAGES: PageInfo[] = [
     hero: '.page-hero h1',
   },
   {
-    path: '/cases/quantum-frontiers.html',
-    label: 'quantum-frontiers',
+    path: '/cases/umn-simple-modern.html',
+    label: 'umn-simple-modern',
+    hasThemeToggle: true,
+    hero: '.page-hero h1',
+  },
+  {
+    path: '/cases/um-dearborn-cobalt.html',
+    label: 'um-dearborn-cobalt',
     hasThemeToggle: true,
     hero: '.page-hero h1',
   },
@@ -98,6 +104,12 @@ export const PAGES: PageInfo[] = [
   {
     path: '/projects/me4301-cfd.html',
     label: 'me4301-cfd',
+    hasThemeToggle: true,
+    hero: '.hero h1',
+  },
+  {
+    path: '/projects/me4671-senior-design.html',
+    label: 'me4671-senior-design',
     hasThemeToggle: true,
     hero: '.hero h1',
   },
