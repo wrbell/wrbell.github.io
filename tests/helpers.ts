@@ -107,6 +107,12 @@ export const PAGES: PageInfo[] = [
     hasThemeToggle: true,
     hero: '.hero h1',
   },
+  {
+    path: '/projects/me4671-senior-design.html',
+    label: 'me4671-senior-design',
+    hasThemeToggle: true,
+    hero: '.hero h1',
+  },
 ];
 
 /** Section anchors rendered by index.html (header `id`s). */
