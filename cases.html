@@ -56,6 +56,8 @@
     .lede { font-size: 18px; max-width: 60ch; color: var(--text-dim); }
     .lede .accent { color: var(--accent); }
     .grid { padding: 56px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    /* An odd last card spans both columns, so the grid has no empty cell. */
+    .grid > .case:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .case {
       display: block; padding: 28px; border: 1px solid var(--border); border-radius: 12px;
       background: var(--bg-2); transition: border-color .2s, transform .2s; position: relative;
