@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Case competitions — Willem Bell</title>
-  <meta name="description" content="Four supply chain case competitions — strategy, modeling, live presentation.">
+  <meta name="description" content="Supply chain case competitions — strategy, modeling, live presentation.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,6 +56,8 @@
     .lede { font-size: 18px; max-width: 60ch; color: var(--text-dim); }
     .lede .accent { color: var(--accent); }
     .grid { padding: 56px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    /* An odd last card spans both columns, so the grid has no empty cell. */
+    .grid > .case:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .case {
       display: block; padding: 28px; border: 1px solid var(--border); border-radius: 12px;
       background: var(--bg-2); transition: border-color .2s, transform .2s; position: relative;
@@ -101,8 +103,8 @@
   <main>
   <section class="hero">
     <div class="container">
-      <div class="eyebrow"><span>Case competitions · Nov 2025 — Feb 2026</span></div>
-      <h1>Four <em>briefs,</em><br>four decks.</h1>
+      <div class="eyebrow"><span>Case competitions · TBD — Nov 2026</span></div>
+      <h1>Five <em>briefs,</em><br>five decks.</h1>
       <p class="lede">Supply-chain case competitions I led or co-led. Each one — a messy prompt, a hard deadline, a live panel. Open a writeup for the full story; decks and repos where available.</p>
     </div>
   </section>
@@ -111,11 +113,33 @@
     <div class="grid">
 
       <article class="case">
+        <div class="kicker"><span>Apple Cobalt <span class="accent">· Nov 2026</span></span></div>
+        <h2><a href="cases/um-dearborn-cobalt.html">Apple Cobalt</a></h2>
+        <p class="prompt">TBD</p>
+        <p class="body">TBD</p>
+        <div class="meta"><span>Role: <strong>TBD</strong></span><span>TBD</span><span>Result: <strong>TBD</strong></span></div>
+        <div class="case-actions">
+          <a href="cases/um-dearborn-cobalt.html" class="case-cta">Case writeup →</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="kicker"><span>Simple Modern <span class="accent">· Oct 2026</span></span></div>
+        <h2><a href="cases/umn-simple-modern.html">Simple Modern</a></h2>
+        <p class="prompt">TBD</p>
+        <p class="body">TBD</p>
+        <div class="meta"><span>Role: <strong>TBD</strong></span><span>TBD</span><span>Result: <strong>TBD</strong></span></div>
+        <div class="case-actions">
+          <a href="cases/umn-simple-modern.html" class="case-cta">Case writeup →</a>
+        </div>
+      </article>
+
+      <article class="case">
         <div class="kicker"><span>Colorado State Rams <span class="accent">· Feb 2026</span></span></div>
         <h2><a href="cases/colorado-state-rams.html">Colorado State Rams</a></h2>
         <p class="prompt">Reimagine the fan-experience supply chain.</p>
         <p class="body">One-week sprint on CSU Athletics logistics — mapping concession, retail, and in-stadium flows under game-day demand spikes. Our deck reframed fan experience as a supply-chain problem: inventory placement, replenishment cadence, and vendor coordination across a 40,000-seat venue.</p>
-        <div class="meta"><span>Role: <strong>Lead presenter</strong></span><span>Team of 4</span><span>1-week sprint</span></div>
+        <div class="meta"><span>Role: <strong>Lead presenter</strong></span><span>Team of 4</span><span>1-week sprint</span><span>Result: <strong>TBD</strong></span></div>
         <div class="case-actions">
           <a href="cases/colorado-state-rams.html" class="case-cta">Case writeup →</a>
         </div>
@@ -126,7 +150,7 @@
         <h2><a href="cases/kozy-shack.html">Kozy Shack</a></h2>
         <p class="prompt">CPG cold-chain optimization.</p>
         <p class="body">24-hour Land O'Lakes case on Kozy Shack pudding distribution — balancing refrigerated lane costs, DC placement, and retailer service levels. I owned the network model and cost trade-offs; the team pitched a phased cold-chain redesign with explicit margin guardrails.</p>
-        <div class="meta"><span>Role: <strong>Strategy / modeling</strong></span><span>Team of 4</span><span>24-hour sprint</span></div>
+        <div class="meta"><span>Role: <strong>Strategy / modeling</strong></span><span>Team of 4</span><span>24-hour sprint</span><span>Result: <strong>TBD</strong></span></div>
         <div class="case-actions">
           <a href="cases/kozy-shack.html" class="case-cta">Case writeup →</a>
         </div>
@@ -137,20 +161,9 @@
         <h2><a href="cases/3m-fulfillment.html">3M Fulfillment</a></h2>
         <p class="prompt">E-commerce fulfillment network redesign.</p>
         <p class="body">HBS-style 3M case — PuLP MILP and distance-tier transport model to expand from 45% to <strong>95.2% 1-day coverage</strong> with <strong>K=8 DCs</strong> (Dallas, Atlanta, LA, Allentown, KC, Denver, Minneapolis, Columbus). Grounded Year 1 operating cost <strong>$16.5M</strong> (~0.06% of revenue) — a strategic service investment, not a cost-cut.</p>
-        <div class="meta"><span>Role: <strong>Network modeling</strong></span><span>Team of 4</span><span>PuLP · Streamlit maps</span></div>
+        <div class="meta"><span>Role: <strong>Network modeling</strong></span><span>Team of 4</span><span>PuLP · Streamlit maps</span><span>Result: <strong>TBD</strong></span></div>
         <div class="case-actions">
           <a href="cases/3m-fulfillment.html" class="case-cta">Case writeup →</a>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="kicker"><span>Quantum Frontiers <span class="accent">· Nov 2025</span></span></div>
-        <h2><a href="cases/quantum-frontiers.html">Quantum Frontiers</a></h2>
-        <p class="prompt">Rare-earth sourcing under geopolitical constraint.</p>
-        <p class="body">Two-week case on semiconductor-grade rare-earth supply — mapping extraction, refining, and fab demand under export controls and price volatility. I led the live presentation on dual-sourcing strategy, inventory buffers, and long-lead contract structures for critical materials.</p>
-        <div class="meta"><span>Role: <strong>Lead presenter</strong></span><span>Team of 4</span><span>2-week sprint</span></div>
-        <div class="case-actions">
-          <a href="cases/quantum-frontiers.html" class="case-cta">Case writeup →</a>
         </div>
       </article>
 

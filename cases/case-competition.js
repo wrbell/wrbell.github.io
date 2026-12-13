@@ -5,6 +5,28 @@
 
   var CASES = [
     {
+      slug: 'um-dearborn-cobalt',
+      title: 'Apple Cobalt',
+      kicker: 'Nov 2026 · UM-Dearborn Case Competition',
+      blurb: 'TBD',
+      tagline: 'TBD',
+      datePublished: '2026-11-06',
+      role: 'TBD',
+      repoUrl: null,
+      deckPdf: null
+    },
+    {
+      slug: 'umn-simple-modern',
+      title: 'Simple Modern',
+      kicker: 'Oct 2026 · UMinn national case competition',
+      blurb: 'TBD',
+      tagline: 'TBD',
+      datePublished: '2026-10-24',
+      role: 'TBD',
+      repoUrl: null,
+      deckPdf: null
+    },
+    {
       slug: 'colorado-state-rams',
       title: 'Colorado State Rams',
       kicker: 'Feb 2026 · Case competition',
@@ -34,17 +56,6 @@
       tagline: 'E-commerce fulfillment network redesign for 3M US distribution.',
       datePublished: '2025-12-01',
       role: 'Network modeling',
-      repoUrl: null,
-      deckPdf: null
-    },
-    {
-      slug: 'quantum-frontiers',
-      title: 'Quantum Frontiers',
-      kicker: 'Nov 2025 · 2-week sprint',
-      blurb: 'Rare-earth sourcing under export controls — led live panel presentation.',
-      tagline: 'Semiconductor-grade rare-earth supply under geopolitical constraint.',
-      datePublished: '2025-11-01',
-      role: 'Lead presenter',
       repoUrl: null,
       deckPdf: null
     }

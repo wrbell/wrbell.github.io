@@ -104,7 +104,8 @@ em { font-family: var(--font-display); font-style: italic; color: var(--text); }
   font-size: 20px; color: var(--text-dim); max-width: 52ch; margin-bottom: 28px;
 }
 .meta-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  /* auto-fit: one row for any cell count; collapsed tracks take no space. */
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 20px;
   padding: 18px 20px; border: 1px solid var(--border);
   border-left: 2px solid var(--accent); background: var(--bg-2);
   font-family: var(--font-mono); font-size: 11px;

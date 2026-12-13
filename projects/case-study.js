@@ -77,6 +77,15 @@
       datePublished: '2026-09-18',
       keywords: ['cfd', 'fortran', 'maccormack', 'grid-convergence', 'numerical-methods', 'python']
     },
+    {
+      slug: 'me4671-senior-design',
+      title: 'me4671-senior-design',
+      kicker: 'ME 4671 · Senior Design',
+      blurb: 'TBD',
+      tagline: 'TBD',
+      datePublished: '2026-12-08',
+      keywords: ['senior-design', 'quadrotor', 'px4', 'controls']
+    },
 
   ];
 

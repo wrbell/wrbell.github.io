@@ -13,8 +13,8 @@ Agent file: [AGENTS.md](AGENTS.md) holds the rules for AI coding agents.
 
 ## Current Features
 
-- Single-page portfolio with subpages (resume, cases, notebook, plus six project
-  detail pages under `projects/`)
+- Single-page portfolio with subpages (resume, cases, notebook, plus seven
+  project detail pages under `projects/`)
 - Refined + Editorial hybrid aesthetic — Fraunces italic display serif,
   JetBrains Mono eyebrows/metadata, Inter prose
 - Dark theme accent `#00e5a0` / light theme accent `#006e4a`
@@ -33,7 +33,7 @@ Agent file: [AGENTS.md](AGENTS.md) holds the rules for AI coding agents.
   architecture → decisions → outcome)
 - Custom 404 page in matching palette with telemetry panel
 - Print-optimized `resume.html` with `@page` letter sizing
-- `cases.html` shell for four supply chain case competitions (PDFs land in
+- `cases.html` shell for five supply chain case competitions (PDFs land in
   `assets/cases/` later)
 - `notebook.html` shell for dated short-form posts
 - `robots.txt` + `sitemap.xml` (including all subpages)

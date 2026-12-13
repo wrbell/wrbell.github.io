@@ -43,12 +43,12 @@ Subpages:
 
 - `resume.html`: a print-optimized one-page resume (Cmd+P or the
   "Print / Save PDF" button).
-- `cases.html`: the 2x2 supply chain case competition page. The four case
-  detail pages are in `cases/`.
+- `cases.html`: the two-column supply chain case competition page. The five
+  case detail pages are in `cases/`.
 - `notebook.html`: a dated short-form post feed. It is not linked from the
   navigation or the sitemap until it has entries.
-- `projects/{stark-translate,fast-fem,w26-cobot-axis,me440-vibrations,me379-fluids-lab,me4301-cfd}.html`:
-  the six flagship project detail pages. They share
+- `projects/{stark-translate,fast-fem,w26-cobot-axis,me440-vibrations,me379-fluids-lab,me4301-cfd,me4671-senior-design}.html`:
+  the seven flagship project detail pages. They share
   `projects/case-study.css` (the "engineering log" template).
 
 ## Key files
